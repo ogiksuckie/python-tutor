@@ -5,7 +5,11 @@ A practical 12-week learning framework built around **daily 15–25 minute micro
 Design principles:
 1. **Daily micro-units over coarse weekly blocks**: Each week has **4 focused days (Day 1–Day 4)** + **Day 5 (weekly check-in & optional Feynman write-up)**.
 2. **Real stack early, not isolated textbook syntax**: Rather than postponing DataFrames, files, and SQL until the end, preview real structures early using read-only snippets from the user's scripts.
-3. **Mental models over memorization**: Every topic targets 3 layers (**Explain it simply / Read it in real code / Modify & verify with synthetic data**) plus execution-model checkpoints for notorious traps.
+3. **Mental models over memorization (4-Gate Day Standard)**: Every Day targets **15–25 minutes** and MUST pass all 4 gates before advancing to `Day N+1` (a single Q&A or merely running a tutor-written script is only 1 step, never a full Day):
+   - **Gate 1 — Model & Sub-Concepts**: Understand all core sub-topics of the Day via `Input → Intermediate State → Output`.
+   - **Gate 2 — Read Real Code**: Inspect & judge 10–25 lines of desensitized real code (read-only).
+   - **Gate 3 — Modify / Write & Verify**: Learner personally edits, fixes, or writes 5–15 lines in `practice/` with synthetic data and verifies expected vs. actual output.
+   - **Gate 4 — Teach-Back & Day Summary**: Learner summarizes today's takeaway in 1–2 sentences (or passes 1 synthesis check) before closing the Day.
 4. **Strict scope per unit**: Keep each session locked to its single topic; defer adjacent findings (e.g., dynamic date filenames during `cwd` day) to their scheduled day (`Deferred Topics`) instead of hijacking the current lesson.
 
 ---
@@ -18,7 +22,7 @@ Design principles:
 ## Phase 1: Python Foundations & Code-Reading Fluency (Weeks 1–3)
 
 ### Week 1: Execution Model, Variables (References), Basic Types & Dates
-- **W1-D1｜How a script actually runs (`python script.py`, terminal, `cwd`)**: Interpreter lifecycle and why working directory (`cwd`) breaks relative paths. *(Anchor: entry script / CLI invocation in user's codebase)*
+- **W1-D1｜How a script actually runs (`python script.py`, terminal, `cwd`)**: Interpreter lifecycle (terminal → interpreter → source → bytecode → execution, `sys.executable` / `sys.argv`), `Input → Intermediate State → Output` tracing, and why working directory (`cwd`) vs. `__file__` breaks or fixes relative paths. *(Anchor: entry script / path setup in user's codebase. Checkpoints: ① terminal vs. interpreter + `sys.executable`/`sys.argv`, ② source → bytecode (`dis`) → execution flow, ③ `cwd` vs. `__file__` + real-code path judgment, ④ learner edits & verifies a `practice/` script + teach-back)*
 - **W1-D2｜Variables are labels, not boxes (reference model)**: Name-to-object binding, `a = b`, and naming configuration constants cleanly. *(Anchor: top-level config block in a real script)*
 - **W1-D3｜Strings, f-strings & path construction**: Immutability, formatting dynamic filenames, why you never concatenate file paths with raw `"/"`. *(Anchor: output path templates)*
 - **W1-D4｜Numbers, booleans & dates (`date` / `timedelta`)**: `1` vs `"1"` vs `True`, flag switches, calculating date windows (`today - timedelta(days=n)`). *(Anchor: date-range config)*

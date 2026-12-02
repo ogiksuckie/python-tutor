@@ -12,6 +12,11 @@
 ## 2. Current Progress
 - **Current Stage**: Week 1 · Day 1 (Not started)
 - **Last Session Date**: —
+- **Today's Checkpoints** *(all must be `[x]` before closing the current Day)*:
+  - [ ] Gate 1: Core execution model & all Day sub-concepts explained
+  - [ ] Gate 2: Real-code snippet read & judged (read-only)
+  - [ ] Gate 3: Hands-on `practice/` code edited/written & verified by learner (not just running tutor script)
+  - [ ] Gate 4: Day teach-back / synthesis check passed & user confirmed Day close
 - **Pending Exercise / Verification**: —
 
 ## 3. Mastery & Misconception Ledger
