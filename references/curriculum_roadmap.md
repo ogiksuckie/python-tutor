@@ -6,6 +6,7 @@ Design principles:
 1. **Daily micro-units over coarse weekly blocks**: Each week has **4 focused days (Day 1–Day 4)** + **Day 5 (weekly check-in & optional Feynman write-up)**.
 2. **Real stack early, not isolated textbook syntax**: Rather than postponing DataFrames, files, and SQL until the end, preview real structures early using read-only snippets from the user's scripts.
 3. **Mental models over memorization**: Every topic targets 3 layers (**Explain it simply / Read it in real code / Modify & verify with synthetic data**) plus execution-model checkpoints for notorious traps.
+4. **Strict scope per unit**: Keep each session locked to its single topic; defer adjacent findings (e.g., dynamic date filenames during `cwd` day) to their scheduled day (`Deferred Topics`) instead of hijacking the current lesson.
 
 ---
 

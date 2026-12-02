@@ -41,7 +41,9 @@ Also detect the **existing Python interpreter** (e.g., `.venv/bin/python`, `.ven
 
 ## 3. Pattern-Matching Table (Mapping Concepts to Any Codebase)
 
-When teaching a daily lesson, search the user's `source_code_roots` for **one small, concrete snippet (10–25 lines)** matching that day's concept:
+When teaching a daily lesson, search the user's `source_code_roots` for **one small, concrete snippet (10–25 lines)** matching that day's concept, strictly for **read-only reading and judgment**:
+- Ask the learner to trace what the snippet does or evaluate whether its design fits its context—**never require the learner to modify a production script as a lesson exercise** (all hands-on edits belong in `./.python-tutor/practice/` with synthetic data).
+- If the real script's current pattern is actually reasonable in its context (e.g., an explicit absolute path to an external business folder outside the repo), say so explicitly instead of manufacturing a defect just to apply today's pattern.
 
 | Curriculum Phase | What to Search / Look For in the User's Scripts |
 |---|---|
