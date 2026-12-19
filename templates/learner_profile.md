@@ -7,6 +7,7 @@
 - **Primary Work Domain**: *(inferred from codebase or user)*
 - **Detected Tech Stack**: *(e.g., Python, pandas, DuckDB/SQL, openpyxl, Playwright, FastAPI, etc.)*
 - **Python Interpreter**: *(detected `.venv` / `uv` / `conda` / `python3`)*
+- **Study Notes Directory**: `./lessons/` (workspace root; sibling of `./practice/`)
 - **Practice Directory**: `./practice/` (workspace-visible; never write practice files into `./.python-tutor/`). Naming convention: main-track days → `practice/dayN/`; supplemental / non-day units → `practice/extra-{topic}/`. Reuse existing folders; never introduce a second naming scheme.
 - **Learning Preferences**: Practical, execution-model driven, desensitized real-script examples, daily micro-steps.
 
@@ -34,3 +35,11 @@
 
 ### Deferred Topics ("Unpack Later")
 - *(none recorded yet)*
+
+## 4. Spaced Review Queue
+
+> Review completed units with active recall. Initial review is due 1 day after completion; after a successful review, schedule the next one in 3, 7, 14, then 30 days (repeat every 30 days). If a review is partial or incorrect, retry the next day. Base dates on the actual completion/review date. Process the oldest due item first; if the learner skips, leave it due.
+
+| Topic / Stage | Note | Last successful review | Next review due | Interval stage | Status |
+|---|---|---|---|---|---|
+| *(none scheduled yet)* | — | — | — | — | — |

@@ -17,7 +17,7 @@ Never assume a fixed path. Follow this lookup order when `source_code_roots` is 
    - Do **not** read the whole repository. Select 2–4 representative files (e.g., an entry/pipeline script, a data/DB script, an Excel/CSV/API script) and read only their imports, configuration block, and 1–2 core functions.
 4. **If the current workspace is empty or is a clean study folder**:
    - Ask **one concise question** once:
-     > "你的日常 Python 脚本放在哪个目录？（如果已经有在跑的脚本，告诉我路径，我只读抽样用来出例子；如果还没有现成脚本，我直接用真实业务场景的合成数据带你从零起步。）"
+     > "Where are your day-to-day Python scripts? If you have scripts in use, share their directory so I can inspect a small sample read-only. If not, I can teach with synthetic data from realistic work scenarios."
    - Save the user's answer (path or `"none yet"`) into `./.python-tutor/learner_profile.md` under `source_code_roots` so you never ask again.
 
 ---
@@ -67,7 +67,7 @@ When teaching a daily lesson, search the user's `source_code_roots` for **one sm
 ## 4. Mandatory Read-Only & Desensitization Protocol
 
 1. **Strictly Read-Only Source**: Never edit, overwrite, move, rename, or delete anything inside `source_code_roots`. Never run write queries against production databases; open analytical databases (like DuckDB/SQLite) with `read_only=True`.
-2. **Scrub Before Teaching or Saving**: Whenever you extract a snippet into a chat explanation, `./.python-tutor/lessons/`, or `./practice/`, **always sanitize**:
+2. **Scrub Before Teaching or Saving**: Whenever you extract a snippet into a chat explanation, workspace-root `./lessons/`, or `./practice/`, **always sanitize**:
    - **Secrets & Credentials**: Strip passwords, tokens, API keys, usernames, and internal login URLs; replace with `os.environ.get("APP_USER")`.
    - **Private Paths**: Replace machine/company-specific absolute paths with clean relative paths like `Path("data/sample_input.xlsx")`.
    - **Real Business / Customer Data**: Never copy real customer records, PII, internal table exports, or production figures. Generate **5–20 rows of synthetic data** (`Region_A`, `Team_01`, `SKU_101`) that preserve the exact *shape and edge cases* (leading zeros, `None`/`NaN`, duplicates) without exposing real data.

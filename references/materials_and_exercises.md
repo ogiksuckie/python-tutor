@@ -1,17 +1,56 @@
 # Study Notes & 3-Tier Exercise Templates
 
-When the user asks for deeper study material (*"给我做资料 / Make study notes / Explain more deeply"*) or practice problems (*"给我出题 / Give me exercises"*), save durable outputs inside `./.python-tutor/lessons/` (study-note cards) and the workspace-visible `./practice/` (runnable exercises) (unless the user specifies another location in their workspace).
+When the user asks for deeper study material ("Make study notes" / "Explain more deeply") or practice problems ("Give me exercises"), save durable outputs inside workspace-root `./lessons/` and workspace-root `./practice/` (unless the user specifies another location in their workspace).
 
 ---
 
-## 1. Study Note Template (`./.python-tutor/lessons/W{week}_D{day}_{topic_slug}.md`)
+## 1. Topic-Based Lesson Document
 
-Keep each note **800–1,500 words (or concise equivalent in English)**—high signal, zero filler, no robotic opening.
+After a main-track Day passes all Day Gates, or a supplemental unit is explicitly completed, create or update the relevant topic document in workspace-root `./lessons/`. This happens as part of closing the unit; do not ask whether the learner wants a note. These are reusable lessons, not dated session summaries.
+
+Name each file for its stable learning topic, not for a date, week, day, or session (for example, `incremental-excel-date-merge.md`). Reuse the same document when the topic returns; split documents only when the concepts are genuinely distinct. Write in the learner's preferred language, retaining standard English technical terms as needed.
+
+The document should teach the topic thoroughly enough to revisit independently. Include all essential knowledge for the topic's scope; do not impose an arbitrary word limit. Keep the dated session chronology in `.python-tutor/daily_log.md`, not in the filename or as a substitute for the lesson.
+
+```markdown
+# [Topic Name]
+
+## Lesson Plan
+
+### Learning Objectives and Prerequisites
+- ...
+
+### Complete Topic Explanation
+- Core definitions, purpose, execution model, and input → intermediate state → output
+- Required syntax/APIs, usage conditions, decision criteria, and comparisons
+- Edge cases, common misconceptions, and when not to use the technique
+- A progressive teaching sequence and reusable examples
+
+## Learning Case
+- A desensitized real-work pattern or synthetic scenario
+- Inputs, step-by-step processing, outputs, and design rationale
+
+## Actual Practice and Q&A
+- Practice file, prompt, and input
+- The learner's actual answer, code, or output
+- Tutor feedback, corrections, and final verification
+- Mark unfinished work clearly; never invent answers
+
+## Review Questions
+1. ...
+2. ...
+```
+
+Use synthetic examples and desensitized descriptions, not copied production data, secrets, or real paths. Distinguish topic knowledge from what this learner has personally demonstrated; a tutor-written explanation does not count as learner mastery. Never fabricate learner answers.
+
+## 2. Requested Deep-Dive Material
+
+Add requested deep-dive material to the same topic document rather than creating a dated or duplicate note. Make the coverage complete for the requested topic, high-signal, and written in the learner's preferred language.
 
 ```markdown
 # [Topic Name]: What Problem It Solves
 
-> Stage: Week X · Day Y | Source Pattern: `[desensitized filename or pattern]`
+> Topic: [topic name] | Source Pattern: `[desensitized filename or pattern]`
 
 ## 1. Core Intuition & Why You Need It
 - What breaks or gets painful without it in real work
@@ -41,7 +80,7 @@ Keep each note **800–1,500 words (or concise equivalent in English)**—high s
 
 ---
 
-## 2. 3-Tier Exercise Standard (3–4 Questions per Set)
+## 3. 3-Tier Exercise Standard (3–4 Questions per Set)
 
 Keep problems **short, realistic, and anchored in real work scenarios**. Save runnable tasks in the workspace-visible `./practice/` — main-track days in `practice/dayN/`, supplemental units in `practice/extra-{topic}/` (see Workspace Layout in `SKILL.md`).
 
