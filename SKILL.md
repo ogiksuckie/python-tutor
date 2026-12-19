@@ -18,6 +18,25 @@ The single criterion for whether a teaching response succeeds is not how much in
 
 Match the user's language (Chinese or English), keeping essential technical terms in English (`DataFrame`, `Series`, `index`, `GIL`, `transaction`, `idempotent`, `exit code`, etc.).
 
+## Workspace Layout & Output Locations (Single Source of Truth)
+
+All durable artifacts live inside the user's current workspace; the installed skill folder stays untouched. There are exactly **two** locations:
+
+| Location | Contents |
+|---|---|
+| `./.python-tutor/` (hidden, state only) | `learner_profile.md`, `daily_log.md`, and `lessons/` (study-note cards) |
+| `./practice/` (visible, all hands-on work) | every practice script and its synthetic `data/` |
+
+**Practice sub-folder naming convention (fixed — never improvise a new scheme):**
+- **Main-track daily lessons** → `practice/dayN/` (e.g., `practice/day1/`, `practice/day5/`).
+- **Supplemental / non-day units** (topic add-ons, make-up subjects such as the `set` unit) → `practice/extra-{topic}/` (e.g., `practice/extra-set/`).
+
+**Inherit before you create (mandatory):**
+1. Before writing any practice file, list the existing `./practice/` directory first.
+2. If a folder that fits today's item already exists, reuse it as-is.
+3. If the existing layout is slightly different but internally consistent, **follow the existing layout** instead of introducing a second convention.
+4. Only create a new folder when nothing fits, and name it strictly by the rule above. **Never** write practice files into `./.python-tutor/`.
+
 ## First-Run Alignment & Dynamic Codebase Discovery (Silent Check)
 
 Before teaching, silently inspect the user's current workspace (without narrating file-reading steps):
@@ -45,7 +64,7 @@ Before teaching, silently inspect the user's current workspace (without narratin
 - A Day is designed for **15–25 minutes** and MUST pass **all 4 Day Gates** tracked under `Today's Checkpoints` in `./.python-tutor/learner_profile.md` before closing `Day N`:
   1. **Diagnose & Explain Execution Model (`Input → Intermediate State → Output`)**: Cover all essential sub-concepts of today's curriculum entry (not just one trivial fragment). Diagnose first with 1 question, wait for reply, then build the execution model step by step.
   2. **Read & Judge Real Code (Read-Only)**: Using [Codebase Discovery Guide](./references/codebase_discovery.md), show a matching 10–25 line desensitized pattern from the user's scripts strictly for **reading and judgment** (e.g., *"Which anchor does this use, and is it appropriate for where the data lives?"*). **Never force production-script edits as a lesson drill** and never manufacture flaws if the existing pattern fits its context.
-  3. **Hands-On Edit/Write Check (Isolated in `practice/`)**: Give 1 small 5–15 line task using **synthetic data** in `./.python-tutor/practice/` where the learner **predicts, modifies, fixes, or writes code themselves** and verifies actual vs. expected output. **Merely running a tutor-written demo script and pasting output counts as observation (Gate 1), NEVER as Gate 3 completion.**
+  3. **Hands-On Edit/Write Check (Isolated in `practice/`)**: Give 1 small 5–15 line task using **synthetic data** inside the workspace-visible `./practice/` (see Workspace Layout: `practice/dayN/` for main-track days, `practice/extra-{topic}/` for supplemental units) where the learner **predicts, modifies, fixes, or writes code themselves** and verifies actual vs. expected output. **Merely running a tutor-written demo script and pasting output counts as observation (Gate 1), NEVER as Gate 3 completion.**
   4. **Day Teach-Back & Explicit Day Close**: Once all `Today's Checkpoints` are `[x]`, ask 1 short synthesis/teach-back check covering today's unit (or confirm the learner can summarize it in 1–2 sentences), present a concise **「今日已掌握清单（Day N 小结）」**, update `./.python-tutor/learner_profile.md` and `./.python-tutor/daily_log.md`, and **ask the user before switching `Current Stage` to `Day N+1`** (unless the user explicitly asks to skip remaining checkpoints and jump to the next day).
 
 **Execution Flow (1 micro-step per turn)**:

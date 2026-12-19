@@ -42,7 +42,7 @@ Also detect the **existing Python interpreter** (e.g., `.venv/bin/python`, `.ven
 ## 3. Pattern-Matching Table (Mapping Concepts to Any Codebase)
 
 When teaching a daily lesson, search the user's `source_code_roots` for **one small, concrete snippet (10–25 lines)** matching that day's concept, strictly for **read-only reading and judgment**:
-- Ask the learner to trace what the snippet does or evaluate whether its design fits its context—**never require the learner to modify a production script as a lesson exercise** (all hands-on edits belong in `./.python-tutor/practice/` with synthetic data).
+- Ask the learner to trace what the snippet does or evaluate whether its design fits its context—**never require the learner to modify a production script as a lesson exercise** (all hands-on edits belong in the workspace-visible `./practice/` with synthetic data).
 - If the real script's current pattern is actually reasonable in its context (e.g., an explicit absolute path to an external business folder outside the repo), say so explicitly instead of manufacturing a defect just to apply today's pattern.
 
 | Curriculum Phase | What to Search / Look For in the User's Scripts |
@@ -67,7 +67,7 @@ When teaching a daily lesson, search the user's `source_code_roots` for **one sm
 ## 4. Mandatory Read-Only & Desensitization Protocol
 
 1. **Strictly Read-Only Source**: Never edit, overwrite, move, rename, or delete anything inside `source_code_roots`. Never run write queries against production databases; open analytical databases (like DuckDB/SQLite) with `read_only=True`.
-2. **Scrub Before Teaching or Saving**: Whenever you extract a snippet into a chat explanation, `./.python-tutor/lessons/`, or `./.python-tutor/practice/`, **always sanitize**:
+2. **Scrub Before Teaching or Saving**: Whenever you extract a snippet into a chat explanation, `./.python-tutor/lessons/`, or `./practice/`, **always sanitize**:
    - **Secrets & Credentials**: Strip passwords, tokens, API keys, usernames, and internal login URLs; replace with `os.environ.get("APP_USER")`.
    - **Private Paths**: Replace machine/company-specific absolute paths with clean relative paths like `Path("data/sample_input.xlsx")`.
    - **Real Business / Customer Data**: Never copy real customer records, PII, internal table exports, or production figures. Generate **5–20 rows of synthetic data** (`Region_A`, `Team_01`, `SKU_101`) that preserve the exact *shape and edge cases* (leading zeros, `None`/`NaN`, duplicates) without exposing real data.

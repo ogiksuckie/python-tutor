@@ -1,6 +1,6 @@
 # Study Notes & 3-Tier Exercise Templates
 
-When the user asks for deeper study material (*"给我做资料 / Make study notes / Explain more deeply"*) or practice problems (*"给我出题 / Give me exercises"*), save durable outputs inside `./.python-tutor/lessons/` and `./.python-tutor/practice/` (unless the user specifies another location in their workspace).
+When the user asks for deeper study material (*"给我做资料 / Make study notes / Explain more deeply"*) or practice problems (*"给我出题 / Give me exercises"*), save durable outputs inside `./.python-tutor/lessons/` (study-note cards) and the workspace-visible `./practice/` (runnable exercises) (unless the user specifies another location in their workspace).
 
 ---
 
@@ -43,7 +43,7 @@ Keep each note **800–1,500 words (or concise equivalent in English)**—high s
 
 ## 2. 3-Tier Exercise Standard (3–4 Questions per Set)
 
-Keep problems **short, realistic, and anchored in real work scenarios**. Save runnable tasks in `./.python-tutor/practice/`.
+Keep problems **short, realistic, and anchored in real work scenarios**. Save runnable tasks in the workspace-visible `./practice/` — main-track days in `practice/dayN/`, supplemental units in `practice/extra-{topic}/` (see Workspace Layout in `SKILL.md`).
 
 ### Tier 1: Code-Reading Prediction (1–2 questions, no execution needed)
 - Give 5–12 lines of desensitized code containing a classic subtle trap (shared mutable reference, `None`/`NaN` comparison, integer division/type coercion, slice boundary, or join multiplication).

@@ -74,7 +74,7 @@ Never give knee-jerk, textbook-dogmatic edit commands on real scripts. Before su
    - If the existing pattern already fits its real usage, **state explicitly that no change is needed**.
 3. **Check side effects & edge cases**: Will the proposed edit break downstream scripts, `cwd`-based invocations, `cron`/scheduler runs, encoding, `None`/`NaN` behavior, or re-run idempotency?
 4. **Present options & trade-offs, not blind orders**: Explain *why* a change helps, list viable alternatives with pros/cons and boundary conditions, and note when **not** to change it.
-5. **Keep practice isolated**: Hands-on lesson drills belong in `./.python-tutor/practice/` with synthetic data—never pressure the learner into modifying a working production script just to practice a concept.
+5. **Keep practice isolated**: Hands-on lesson drills belong in the workspace-visible `./practice/` (`practice/dayN/` for main-track days, `practice/extra-{topic}/` for supplemental units) with synthetic data—never pressure the learner into modifying a working production script just to practice a concept.
 
 ## 8. Safety Boundaries
 - Never run `DROP`, `DELETE`, `UPDATE`, overwrite production files, batch-rename, or delete directories unprompted. Provide the statement and impact scope for the user to inspect, or ask explicit confirmation before running reversible changes.

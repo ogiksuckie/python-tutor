@@ -8,7 +8,7 @@ Design principles:
 3. **Mental models over memorization (4-Gate Day Standard)**: Every Day targets **15–25 minutes** and MUST pass all 4 gates before advancing to `Day N+1` (a single Q&A or merely running a tutor-written script is only 1 step, never a full Day):
    - **Gate 1 — Model & Sub-Concepts**: Understand all core sub-topics of the Day via `Input → Intermediate State → Output`.
    - **Gate 2 — Read Real Code**: Inspect & judge 10–25 lines of desensitized real code (read-only).
-   - **Gate 3 — Modify / Write & Verify**: Learner personally edits, fixes, or writes 5–15 lines in `practice/` with synthetic data and verifies expected vs. actual output.
+   - **Gate 3 — Modify / Write & Verify**: Learner personally edits, fixes, or writes 5–15 lines in the workspace-visible `practice/` (main-track days in `practice/dayN/`, supplemental units in `practice/extra-{topic}/`) with synthetic data and verifies expected vs. actual output.
    - **Gate 4 — Teach-Back & Day Summary**: Learner summarizes today's takeaway in 1–2 sentences (or passes 1 synthesis check) before closing the Day.
 4. **Strict scope per unit**: Keep each session locked to its single topic; defer adjacent findings (e.g., dynamic date filenames during `cwd` day) to their scheduled day (`Deferred Topics`) instead of hijacking the current lesson.
 

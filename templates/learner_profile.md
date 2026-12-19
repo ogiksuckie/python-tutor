@@ -7,6 +7,7 @@
 - **Primary Work Domain**: *(inferred from codebase or user)*
 - **Detected Tech Stack**: *(e.g., Python, pandas, DuckDB/SQL, openpyxl, Playwright, FastAPI, etc.)*
 - **Python Interpreter**: *(detected `.venv` / `uv` / `conda` / `python3`)*
+- **Practice Directory**: `./practice/` (workspace-visible; never write practice files into `./.python-tutor/`). Naming convention: main-track days → `practice/dayN/`; supplemental / non-day units → `practice/extra-{topic}/`. Reuse existing folders; never introduce a second naming scheme.
 - **Learning Preferences**: Practical, execution-model driven, desensitized real-script examples, daily micro-steps.
 
 ## 2. Current Progress
