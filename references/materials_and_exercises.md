@@ -84,8 +84,14 @@ Add requested deep-dive material to the same topic document rather than creating
 
 Keep problems **short, realistic, and anchored in real work scenarios**. Save runnable tasks in the workspace-visible `./practice/` — main-track days in `practice/dayN/`, supplemental units in `practice/extra-{topic}/` (see Workspace Layout in `SKILL.md`).
 
+### Self-Contained Prompt Requirement
+- Every question and exercise must be answerable from the current prompt alone. Do not require the learner to reconstruct code, input data, assumptions, or conditions from earlier turns; repeat any necessary context.
+- For code-reading and tracing questions, provide the complete relevant minimal snippet, including setup and initial values, the operation being traced, all relevant input values (or a precise subset/range), and the output expression or behavior to predict.
+- State the exact scope clearly (for example, which loop iterations or records to process). Do not omit a line of code merely because it was explained in an earlier message.
+- Keep the task focused without giving away its answer. Before sending, verify that all required code, values, conditions, and requested output are present and unambiguous.
+
 ### Tier 1: Code-Reading Prediction (1–2 questions, no execution needed)
-- Give 5–12 lines of desensitized code containing a classic subtle trap (shared mutable reference, `None`/`NaN` comparison, integer division/type coercion, slice boundary, or join multiplication).
+- Give 5–12 lines of self-contained, desensitized code containing a classic subtle trap (shared mutable reference, `None`/`NaN` comparison, integer division/type coercion, slice boundary, or join multiplication). Include all initialization and relevant input in the prompt.
 - Ask: *"Before running anything: what will this print / which line raises an error / why did the row count change? Walk through your reasoning."*
 
 ### Tier 2: Real-Pattern Bug Hunt / Fix (1 question)
